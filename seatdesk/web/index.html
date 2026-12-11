@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeatDesk — Intercity Bus Booking Desk</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-title">SeatDesk</span>
+      <span class="brand-subtitle">Corridor Booking Desk</span>
+    </div>
+    <div class="auth-bar">
+      <form id="login-form" class="login-form">
+        <input id="email" name="email" type="text" placeholder="Email" autocomplete="username" required>
+        <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button type="submit">Sign in</button>
+      </form>
+      <button id="logout-btn" type="button" class="logout-btn hidden">Sign out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="demo-strip" aria-label="Demo accounts">
+      <strong>Demo login:</strong>
+      <span>Passenger: <code>aarav@mail.test</code> or <code>diya@mail.test</code></span>
+      <span>Operator: <code>ops.manager@seatdesk.test</code></span>
+      <span>Password: <code>SeatDesk@2026</code></span>
+    </section>
+
+    <section class="search-panel">
+      <h1>Find Intercity Bus Trips</h1>
+      <form id="search-form" class="search-form">
+        <div class="field">
+          <label for="origin">Origin</label>
+          <input id="origin" name="origin" type="text" placeholder="e.g. Pune">
+        </div>
+        <div class="field">
+          <label for="destination">Destination</label>
+          <input id="destination" name="destination" type="text" placeholder="e.g. Goa">
+        </div>
+        <div class="field">
+          <label for="max-fare">Max Fare (INR)</label>
+          <input id="max-fare" name="max-fare" type="text" placeholder="e.g. 800">
+        </div>
+        <button type="submit" class="search-btn">Search</button>
+      </form>
+      <p id="message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section id="trip-list" class="trip-list" aria-label="Available trips"></section>
+
+    <section class="extra-grid">
+      <article class="tool-panel">
+        <h2>Smart Trip Search (AI)</h2>
+        <p class="panel-hint">Try: <code>Pune to Goa under 800</code> or <code>non ac bus Hyderabad to Pune</code></p>
+        <form id="ai-search-form" class="inline-form">
+          <input id="ai-query" type="text" placeholder="Describe your trip in plain English...">
+          <button type="submit" class="secondary-btn">Ask AI</button>
+        </form>
+        <p id="ai-message" class="panel-message"></p>
+        <div id="ai-results" class="panel-results"></div>
+      </article>
+
+      <article class="tool-panel">
+        <h2>Policy &amp; Advisory Search</h2>
+        <p class="panel-hint">Try: <code>refund for cancelling a ticket</code> or <code>luggage kg allowance</code></p>
+        <form id="advisory-form" class="inline-form">
+          <input id="advisory-query" type="text" placeholder="Ask about refunds, luggage, boarding...">
+          <button type="submit" class="secondary-btn">Search Policy</button>
+        </form>
+        <p id="advisory-message" class="panel-message"></p>
+        <div id="advisory-results" class="panel-results"></div>
+      </article>
+    </section>
+
+    <section class="tool-panel bookings-panel">
+      <div class="panel-header">
+        <h2>My Bookings (Pay or Cancel Held Seats)</h2>
+        <button id="refresh-bookings-btn" type="button" class="secondary-btn">Load My Bookings</button>
+      </div>
+      <p id="bookings-message" class="panel-message"></p>
+      <div id="my-bookings-list" class="bookings-list"></div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
