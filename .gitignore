@@ -1,8 +1,0 @@
-.env
-*.db
-notifications.log
-__pycache__/
-*.pyc
-.venv/
-venv/
-seed.json
